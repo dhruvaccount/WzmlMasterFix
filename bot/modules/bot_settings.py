@@ -84,6 +84,7 @@ bool_vars = [
     "SHOW_MEDIAINFO",
     "SOURCE_LINK",
     "SAFE_MODE",
+    "DISABLE_USAGE_TRACKING",
     "SHOW_EXTRA_CMDS",
     "IS_TEAM_DRIVE",
     "USE_SERVICE_ACCOUNTS",
@@ -542,6 +543,8 @@ async def load_config():
 
     SAFE_MODE = environ.get("SAFE_MODE", "")
     SAFE_MODE = SAFE_MODE.lower() == "true"
+    DISABLE_USAGE_TRACKING = environ.get("DISABLE_USAGE_TRACKING", "")
+    DISABLE_USAGE_TRACKING = DISABLE_USAGE_TRACKING.lower() == "true"
 
     SCREENSHOTS_MODE = environ.get("SCREENSHOTS_MODE", "")
     SCREENSHOTS_MODE = SCREENSHOTS_MODE.lower() == "true"
@@ -753,6 +756,7 @@ async def load_config():
             "RSS_DELAY": RSS_DELAY,
             "SAVE_MSG": SAVE_MSG,
             "SAFE_MODE": SAFE_MODE,
+            "DISABLE_USAGE_TRACKING": DISABLE_USAGE_TRACKING,
             "SEARCH_API_LINK": SEARCH_API_LINK,
             "SEARCH_LIMIT": SEARCH_LIMIT,
             "SEARCH_PLUGINS": SEARCH_PLUGINS,

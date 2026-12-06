@@ -86,6 +86,7 @@ from bot.helper.telegram_helper.message_utils import (
 )
 from bot.helper.telegram_helper.button_build import ButtonMaker
 from bot.helper.ext_utils.db_handler import DbManger
+from bot.helper.ext_utils.usage_tracker import track_task, track_download, track_upload
 from bot.helper.themes import BotTheme
 
 
@@ -213,6 +214,7 @@ class MirrorLeechListener:
             self.source_msg = f"<code>{self.source_url}</code>"
 
     async def onDownloadStart(self):
+        await track_task(self)
         if config_dict["LINKS_LOG_ID"] and not self.excep_chat:
             dispTime = datetime.now(timezone(config_dict["TIMEZONE"])).strftime(
                 "%d/%m/%y, %I:%M:%S %p"
@@ -296,6 +298,7 @@ class MirrorLeechListener:
         dl_path = f"{self.dir}/{name}"
         up_path = ""
         size = await get_path_size(dl_path)
+        await track_download(self, size)
         async with queue_dict_lock:
             if self.uid in non_queued_dl:
                 non_queued_dl.remove(self.uid)
@@ -600,6 +603,7 @@ class MirrorLeechListener:
     async def onUploadComplete(
         self, link, size, files, folders, mime_type, name, rclonePath="", private=False
     ):
+        await track_upload(self, size)
         if (
             self.isSuperGroup
             and config_dict["INCOMPLETE_TASK_NOTIFIER"]
